@@ -65,6 +65,7 @@ const project = new typescript.TypeScriptProject({
   githubOptions: {
     projenCredentials: github.GithubCredentials.fromApp({}),
     pullRequestLintOptions: {
+      trigger: github.PullRequestLintTrigger.PULL_REQUEST,
       semanticTitleOptions: { types: ["feat", "fix", "chore", "docs"] },
     },
   },
