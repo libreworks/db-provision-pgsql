@@ -103,3 +103,10 @@ const database = new DatabaseClient(ownerConnection);
 await database.createAdminGrants(schema, admin);
 await database.createReaderGrants(schema, readers);
 ```
+
+`createRole` doesn't modify a login that already exists. To set the password of an existing login, such as after restoring a snapshot, use `changePassword`:
+
+```typescript
+await server.createRole(owner);
+await server.changePassword(owner);
+```

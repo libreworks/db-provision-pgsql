@@ -1,5 +1,12 @@
 import pg from "pg";
-import { Catalog, DefaultPrivileges, Grant, Role, Schema } from "./model.js";
+import {
+  Catalog,
+  DefaultPrivileges,
+  Grant,
+  Login,
+  Role,
+  Schema,
+} from "./model.js";
 
 /**
  * A connection to the "postgres" database on a PostegreSQL server.
@@ -83,6 +90,23 @@ export class ServerClient {
     }
 
     await this.#client.query(role.toSql());
+  }
+
+  /**
+   * Changes the password of an existing login.
+   *
+   * Use this method when a login might already exist with a different password,
+   * such as after restoring a snapshot, since {@link ServerClient.createRole}
+   * doesn't modify existing logins.
+   *
+   * As of PostgreSQL 16, the connected user must have `ADMIN OPTION` on the
+   * login, such as the `CREATEROLE` user that created it.
+   *
+   * @param login - The existing login, with its new password
+   * @returns A Promise that resolves when the operation completes
+   */
+  public async changePassword(login: Login) {
+    await this.#client.query(login.changePassword().toSql());
   }
 
   /**
