@@ -160,6 +160,17 @@ export class Login extends Role {
     const password = escapeLiteral(this.#password);
     return `CREATE USER ${username} WITH PASSWORD ${password}`;
   }
+
+  /**
+   * Changes the password of an existing login to the one in this object.
+   *
+   * @returns An executable statement
+   */
+  public changePassword(): Executable {
+    const username = escapeIdentifier(this.name);
+    const password = escapeLiteral(this.#password);
+    return { toSql: () => `ALTER USER ${username} WITH PASSWORD ${password}` };
+  }
 }
 
 /**

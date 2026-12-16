@@ -187,6 +187,21 @@ describe("client", () => {
       });
     });
 
+    describe("#changePassword", () => {
+      test("executes the statement", async () => {
+        const login = new Login("foobar", "password");
+        const obj = new ServerClient(client);
+        const spy = jest.spyOn(client, "query");
+        spy.mockImplementation(() => {
+          return {};
+        });
+        await obj.changePassword(login);
+        expect(spy).toHaveBeenCalledTimes(1);
+        expect(spy).toHaveBeenCalledWith(login.changePassword().toSql());
+        spy.mockRestore();
+      });
+    });
+
     describe("#createGrant", () => {
       let catalog: Catalog;
       let login: Login;

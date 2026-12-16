@@ -138,6 +138,15 @@ describe("model", () => {
         );
       });
     });
+
+    describe("#changePassword", () => {
+      test("produces correct SQL", () => {
+        const obj = new Login("foobar", "that's all folks");
+        expect(obj.changePassword().toSql()).toBe(
+          `ALTER USER "foobar" WITH PASSWORD 'that''s all folks'`,
+        );
+      });
+    });
   });
 
   describe("Privileges", () => {
